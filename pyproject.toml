@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "web-vuln-scanner"
+version = "1.0.0"
+description = "Web application vulnerability scanner for authorised testing, with HTML/JSON reports and a safe local demo target"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "requests>=2.32",
+    "beautifulsoup4>=4.12",
+]
+
+[project.scripts]
+web-vuln-scanner = "web_vuln_scanner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
